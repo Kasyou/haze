@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haze — a mesh gradient studio</title>
+  <meta name="description" content="A small studio for soft mesh gradients. Drag the color anchors, tune the grain, then export a 2400 × 1800 PNG or copy the CSS.">
+  <meta name="theme-color" content="#f3f0e9">
+  <meta property="og:title" content="Haze — a mesh gradient studio">
+  <meta property="og:description" content="Drag color anchors, tune the grain, export a mesh gradient as PNG or CSS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kasyou.github.io/haze/">
+  <meta property="og:image" content="https://kasyou.github.io/haze/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div class="brand-copy">
+          <h1>Haze</h1>
+          <p class="tagline">Mesh gradients, by hand</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="shuffleBtn" type="button" title="Generate a new palette and layout">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h2.6c1.2 0 2.3.6 3 1.6L13 12.4c.7 1 1.8 1.6 3 1.6H17M14 4l3 3-3 3M14 11l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15h2.4c1.2 0 2.3-.6 3-1.6l.8-1.1M10.4 7.5l.6-.9c.7-1 1.8-1.6 3-1.6H17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".45"/></svg>
+          <span>Shuffle</span>
+        </button>
+        <button class="btn" id="cssBtn" type="button" title="Copy the gradient as CSS">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="3" width="10" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 17H5.5A1.5 1.5 0 0 1 4 15.5V7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span>Copy CSS</span>
+        </button>
+        <button class="btn btn-primary" id="pngBtn" type="button" title="Download a 2400 × 1800 PNG">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.5 8.5 10 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 14.5v1.2c0 .4.3.8.8.8h11.4c.4 0 .8-.3.8-.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Export PNG</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-wrap" aria-label="Gradient preview">
+        <div class="stage" id="stage">
+          <canvas id="art" width="1200" height="900" aria-label="Mesh gradient preview"></canvas>
+          <div class="handles" id="handles"></div>
+          <div class="stage-badge">
+            <span id="presetName">Dusk</span>
+            <span class="badge-dot"></span>
+            <span>4:3</span>
+          </div>
+        </div>
+        <p class="stage-hint">Drag the anchors &nbsp;·&nbsp; click a preset to start over</p>
+      </section>
+
+      <aside class="panel">
+        <section class="panel-section">
+          <div class="section-head">
+            <span class="eyebrow">Palette</span>
+            <button class="mini-btn" id="addBtn" type="button">+ Add color</button>
+          </div>
+          <div class="palette" id="palette"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <span class="eyebrow">Texture</span>
+            <span class="section-note">Canvas grain</span>
+          </div>
+          <label class="control">
+            <span>Spread</span>
+            <input id="spread" type="range" min="30" max="95" value="68">
+            <output id="spreadVal" for="spread">68</output>
+          </label>
+          <label class="control">
+            <span>Grain</span>
+            <input id="grain" type="range" min="0" max="100" value="24">
+            <output id="grainVal" for="grain">24</output>
+          </label>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <span class="eyebrow">Presets</span>
+            <span class="section-note">Six moods</span>
+          </div>
+          <div class="presets" id="presets"></div>
+        </section>
+
+        <div class="panel-foot">
+          <span>PNG 2400 × 1800</span>
+          <span class="mono">CSS · copy</span>
+        </div>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <noscript>Haze draws gradients on a canvas. Please enable JavaScript.</noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
